@@ -1,0 +1,84 @@
+{
+  "users": [
+    {
+      "name": "Admin User",
+      "email": "admin@example.com",
+      "password": "password123",
+      "isAdmin": true
+    },
+    {
+      "name": "John Doe",
+      "email": "john@example.com",
+      "password": "password123",
+      "isAdmin": false
+    }
+  ],
+  "products": [
+    {
+      "name": "Apple iPhone 15 Pro",
+      "image": "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500&auto=format&fit=crop&q=60",
+      "description": "Titanium design, A17 Pro chip, custom Action button, and a powerful 48MP camera system. The ultimate mobile device.",
+      "brand": "Apple",
+      "category": "Electronics",
+      "price": 999.99,
+      "countInStock": 12,
+      "rating": 4.9,
+      "numReviews": 25
+    },
+    {
+      "name": "Apple MacBook Air M3",
+      "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&auto=format&fit=crop&q=60",
+      "description": "Superlight, incredibly fast MacBook Air with the M3 chip. Built for work, play, and everything in between.",
+      "brand": "Apple",
+      "category": "Electronics",
+      "price": 1099.00,
+      "countInStock": 8,
+      "rating": 4.8,
+      "numReviews": 42
+    },
+    {
+      "name": "Apple Watch Ultra 2",
+      "image": "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=500&auto=format&fit=crop&q=60",
+      "description": "Rugged and capable watch designed for endurance, outdoor adventure, and water sports. Up to 72 hours battery life.",
+      "brand": "Apple",
+      "category": "Electronics",
+      "price": 799.00,
+      "countInStock": 5,
+      "rating": 4.7,
+      "numReviews": 18
+    },
+    {
+      "name": "Amazon Echo Studio",
+      "image": "https://images.unsplash.com/photo-1543512214-318c7553f230?w=500&auto=format&fit=crop&q=60",
+      "description": "High-fidelity smart speaker with 3D audio, spatial audio processing, and built-in Zigbee smart home hub.",
+      "brand": "Amazon",
+      "category": "Electronics",
+      "price": 199.99,
+      "countInStock": 15,
+      "rating": 4.6,
+      "numReviews": 84
+    },
+    {
+      "name": "Sony WH-1000XM5 Headphones",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60",
+      "description": "Industry-leading noise-canceling wireless over-ear headphones. Crystal clear hands-free calling and smart control.",
+      "brand": "Sony",
+      "category": "Electronics",
+      "price": 348.00,
+      "countInStock": 20,
+      "rating": 4.8,
+      "numReviews": 110
+    },
+    {
+      "name": "Kindle Paperwhite (16 GB)",
+      "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&auto=format&fit=crop&q=60",
+      "description": "Now with a 6.8-inch display, thinner borders, adjustable warm light, up to 10 weeks of battery life, and 20% faster page turns.",
+      "brand": "Amazon",
+      "category": "Accessories",
+      "price": 139.99,
+      "countInStock": 30,
+      "rating": 4.7,
+      "numReviews": 150
+    }
+  ]
+}
