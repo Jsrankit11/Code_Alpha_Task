@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Mini - Social Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background neon shapes -->
+  <div className="radial-glow glow-1"></div>
+  <div className="radial-glow glow-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">⚡ Nexus Mini</div>
+      <div id="header-user-status" class="user-status-area">
+        <!-- Renders when logged in -->
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- AUTHENTICATION CARD (Hidden when logged in) -->
+    <section id="auth-section" class="card auth-card">
+      <div class="tabs">
+        <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Log In</button>
+        <button id="tab-register" class="tab-btn" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label for="login-username">Username or Email</label>
+          <input type="text" id="login-username" placeholder="Enter username/email" required>
+        </div>
+        <div class="input-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Enter Platform</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="input-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" placeholder="Choose username" required>
+        </div>
+        <div class="input-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" placeholder="email@example.com" required>
+        </div>
+        <div class="input-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="••••••••" required>
+        </div>
+        <div class="input-group">
+          <label for="reg-bio">Biography</label>
+          <input type="text" id="reg-bio" placeholder="Tell us about yourself">
+        </div>
+        <div class="input-group">
+          <label for="reg-avatar">Avatar Photo (URL)</label>
+          <input type="url" id="reg-avatar" placeholder="https://url-to-image.com/avatar.jpg">
+        </div>
+        <button type="submit" class="btn btn-primary">Initialize Node</button>
+      </form>
+    </section>
+
+    <!-- CONTENT HUB (Shown when logged in) -->
+    <div id="content-hub" class="grid-container hidden">
+      
+      <!-- LEFT SIDEBAR: Active User Profile details -->
+      <aside class="sidebar-left">
+        <div class="card profile-brief-card">
+          <div class="cover-accent"></div>
+          <div class="profile-brief-body" id="my-profile-brief">
+            <!-- Renders user profile metrics -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- MIDDLE COLUMN: Post Composer + Feed -->
+      <section class="feed-column">
+        
+        <!-- Post Composer -->
+        <div class="card composer-card">
+          <form onsubmit="handleCreatePost(event)">
+            <textarea id="post-caption" rows="2" placeholder="Broadcast a thought inside the feed grid..." required></textarea>
+            <div class="composer-actions">
+              <input type="url" id="post-image" placeholder="Image URL (optional)" class="input-inline">
+              <button type="submit" class="btn btn-primary btn-sm">Broadcast</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Feed Streams -->
+        <div id="feed-list" class="feed-list-container">
+          <!-- Dynamically populated posts cards -->
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: Grid Directory (Explore Users) -->
+      <aside class="sidebar-right">
+        <div class="card directory-card">
+          <h3>Explore Sockets</h3>
+          <div id="users-directory" class="directory-list">
+            <!-- Renders all other users list -->
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- USER DETAIL PROFILES MODAL OVERLAY -->
+  <div id="profile-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-profile-title">Profile Node</h3>
+        <button onclick="closeModal('profile-modal')" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-profile-body">
+        <!-- Profile info + their posts list -->
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMENTS DRAWER MODAL OVERLAY -->
+  <div id="comments-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Discussion Threads</h3>
+        <button onclick="closeModal('comments-modal')" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="comments-list" class="comments-list-box">
+          <!-- Comments render list -->
+        </div>
+        <form id="comment-form" class="comment-input-row" onsubmit="handleCommentSubmit(event)">
+          <input type="text" id="comment-text" placeholder="Write a comment reply..." required>
+          <button type="submit" class="btn btn-primary btn-sm">Post</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

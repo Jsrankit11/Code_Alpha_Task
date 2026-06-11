@@ -39,6 +39,10 @@ const postSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    images: {
+      type: [String],
+      default: [],
+    },
     likes: [
       {
         type: mongoose.Schema.Types.ObjectId,
@@ -46,6 +50,48 @@ const postSchema = new mongoose.Schema(
       },
     ],
     comments: [commentSchema],
+    hashtags: {
+      type: [String],
+      default: [],
+    },
+    mentions: {
+      type: [String],
+      default: [],
+    },
+    saves: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+      },
+    ],
+    views: {
+      type: Number,
+      default: 0,
+    },
+    isReported: {
+      type: Boolean,
+      default: false,
+    },
+    reportsCount: {
+      type: Number,
+      default: 0,
+    },
+    poll: {
+      question: {
+        type: String,
+      },
+      options: [
+        {
+          text: String,
+          votes: [
+            {
+              type: mongoose.Schema.Types.ObjectId,
+              ref: 'User',
+            },
+          ],
+        },
+      ],
+    },
   },
   {
     timestamps: true,

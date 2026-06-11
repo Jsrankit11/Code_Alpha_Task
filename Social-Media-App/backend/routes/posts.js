@@ -170,4 +170,73 @@ router.delete('/:id/comments/:commentId', protect, async (req, res) => {
   }
 });
 
+// @desc    Save or Bookmark post
+// @route   POST /api/posts/:id/save
+// @access  Private
+router.post('/:id/save', protect, async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id);
+    const user = await User.findById(req.user._id);
+
+    if (!post || !user) {
+      return res.status(404).json({ message: 'Post or User not found' });
+    }
+
+    const hasSaved = user.savedPosts.includes(post._id);
+
+    if (hasSaved) {
+      // Unsave
+      user.savedPosts = user.savedPosts.filter((id) => id.toString() !== post._id.toString());
+      post.saves = post.saves.filter((id) => id.toString() !== req.user._id.toString());
+    } else {
+      // Save
+      user.savedPosts.push(post._id);
+      post.saves.push(req.user._id);
+    }
+
+    await user.save();
+    await post.save();
+
+    res.json({ message: hasSaved ? 'Post unsaved' : 'Post saved', saved: !hasSaved });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// @desc    Vote in a post poll
+// @route   POST /api/posts/:id/vote
+// @access  Private
+router.post('/:id/vote', protect, async (req, res) => {
+  const { optionIndex } = req.body;
+
+  if (optionIndex === undefined) {
+    return res.status(400).json({ message: 'Option index is required' });
+  }
+
+  try {
+    const post = await Post.findById(req.params.id);
+
+    if (!post || !post.poll) {
+      return res.status(404).json({ message: 'Post or Poll not found' });
+    }
+
+    // Remove user's previous votes in this poll
+    post.poll.options.forEach((opt) => {
+      opt.votes = opt.votes.filter((vId) => vId.toString() !== req.user._id.toString());
+    });
+
+    // Add vote to the selected option
+    if (post.poll.options[optionIndex]) {
+      post.poll.options[optionIndex].votes.push(req.user._id);
+    } else {
+      return res.status(400).json({ message: 'Invalid option index' });
+    }
+
+    await post.save();
+    res.json(post.poll);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 export default router;

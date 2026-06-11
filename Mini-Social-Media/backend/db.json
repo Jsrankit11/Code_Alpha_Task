@@ -1,0 +1,56 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "alice_codes",
+      "email": "alice@example.com",
+      "password": "password123",
+      "bio": "Building zero-config social apps! 🚀",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+      "followers": [
+        "2"
+      ],
+      "following": [
+        "2"
+      ]
+    },
+    {
+      "id": "2",
+      "username": "bob_builds",
+      "email": "bob@example.com",
+      "password": "password123",
+      "bio": "Backend developer and coffee lover ☕",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+      "followers": [
+        "1"
+      ],
+      "following": [
+        "1"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "id": "p1",
+      "userId": "1",
+      "username": "alice_codes",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+      "caption": "Hello grid! Just launched this lightweight social media platform. Zero database installs required! 🎉",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600",
+      "likes": [
+        "2"
+      ],
+      "comments": [
+        {
+          "id": "c1",
+          "userId": "2",
+          "username": "bob_builds",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "text": "Wow! Clean UI Alice, love it.",
+          "createdAt": "2026-06-10T18:34:52.098Z"
+        }
+      ],
+      "createdAt": "2026-06-10T17:34:52.098Z"
+    }
+  ]
+}
